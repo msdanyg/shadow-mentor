@@ -1,0 +1,78 @@
+# Shadow Mentor Configuration
+# Version: 1.0.0
+
+mentor:
+  enabled: true
+  persona: "senior-peer"  # Options: senior-peer, strict-mentor, collaborative
+
+# Risk score thresholds (0.0 - 1.0)
+# Based on SAV-inspired scoring system
+risk_thresholds:
+  auto_approve: 0.3   # Below this: proceed with minor warning
+  review: 0.6         # Between approve and block: warn prominently
+  block: 0.8          # Above this: block and require review
+
+# Pattern violation behavior
+interruption:
+  enabled: true
+  on_never_again: true        # Interrupt when never-again pattern detected
+  on_pattern_deviation: false # Set true for stricter mode (warns on any deviation from golden patterns)
+  socratic_mode: true         # Ask questions instead of direct instructions
+
+# Session end lesson harvesting
+harvesting:
+  auto_prompt: true           # Prompt for /lesson-check at session end
+  min_session_length: 500     # Minimum transcript characters to trigger
+  skip_on_interrupt: true     # Don't prompt if user explicitly interrupted
+  detect_debugging: true      # Look for debugging indicators
+
+# Socratic questioning configuration
+socratic:
+  default_level: 4            # 1-8 scale, 4 = "Alternative Viewpoints"
+  escalate_on_repeat: true    # Ask deeper questions for recurring issues
+  levels:
+    1: "Clarifying"
+    2: "Probing Assumptions"
+    3: "Probing Evidence"
+    4: "Alternative Viewpoints"
+    5: "Implications"
+    6: "Meta-Questions"
+    7: "Pattern Recognition"
+    8: "Action Planning"
+
+# Weekly summary generation
+weekly_summary:
+  enabled: true
+  day: "Sunday"
+  include_stats: true
+  auto_generate: false        # Set true to auto-generate, false for manual trigger
+
+# Integration with other systems
+integrations:
+  obsidian_vault: true
+  obsidian_path: "~/Obsidian Vault for ActivTrak/Claude Sessions/"
+  sync_lessons_to_vault: false  # Set true to mirror lessons to Obsidian
+
+# Severity weights for risk calculation
+severity_weights:
+  critical: 1.0
+  high: 0.8
+  medium: 0.5
+  low: 0.3
+
+# File patterns to monitor (glob syntax)
+monitored_files:
+  - "*.ts"
+  - "*.tsx"
+  - "*.js"
+  - "*.jsx"
+  - "*.py"
+  - "*.md"
+
+# Patterns to ignore (won't trigger warnings)
+ignored_paths:
+  - "node_modules/**"
+  - ".git/**"
+  - "dist/**"
+  - "build/**"
+  - "__pycache__/**"
